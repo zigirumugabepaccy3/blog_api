@@ -3,18 +3,16 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-
   "engines": {
     "node": ">=14.20.1"
   },
   "scripts": {
-    "start": "npm run build && node ./dist/src/index.js",
-    "start:dev": "nodemon --exec babel-node ./src/index.js",
+    "start": "node init && npm run build && node ./dist/src/index.js",
+    "start:dev": "node init && nodemon --exec babel-node ./src/index.js",
     "clean": "rm -rf dist && mkdir dist",
-    "build-babel": "babel -d ./dist/src/ ./src/ -s",
-    "build": "npm run build-babel"
+    "build-babel": "node init && babel -d ./dist/src/ ./src/ -s",
+    "build": "node init && npm run build-babel"
   },
- 
   "author": "",
   "license": "ISC",
   "dependencies": {
@@ -41,6 +39,5 @@
     "@babel/polyfill": "^7.12.1",
     "@babel/preset-env": "^7.22.20",
     "@babel/runtime": "^7.23.1"
-    
   }
 }
